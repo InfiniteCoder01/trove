@@ -22,12 +22,7 @@ public record ItemPredicate(@Nullable RegistryTag<Material> items, @NotNull Loot
     );
 
     public boolean test(@NotNull ItemStack itemStack, @NotNull LootContext context) {
-
         if (items != null && !items.contains(itemStack.material())) return false;
-
-        return count.check(context, itemStack.amount()) && false;
-        // TODO: Waiting for #2732
-        // return count.check(context, itemStack.amount()) && predicate.test(itemStack);
+        return count.check(context, itemStack.amount()) && predicate.test(itemStack);
     }
-
 }
